@@ -1,0 +1,11 @@
+Options -Indexes
+DirectoryIndex index.html
+
+<FilesMatch "^(\.env|\.git|composer\.(json|lock)|package(-lock)?\.json|README.*|.*\.sql)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(?:app|config|database|resources|storage)/ - [F,L,NC]
+</IfModule>

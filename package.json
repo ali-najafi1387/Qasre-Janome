@@ -1,0 +1,20 @@
+{
+  "name": "qasre-janome-store",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "رابط فروشگاه قصر ژانومه با Tailwind CSS 4.3 و PHP/MySQL",
+  "scripts": {
+    "dev": "concurrently -k -n CSS,WEB -c cyan,green \"npm:css:watch\" \"npm:serve\"",
+    "serve": "vite --host 0.0.0.0 --port 5173 --strictPort",
+    "css:watch": "tailwindcss -i ./resources/css/app.css -o ./public/assets/css/app.css --watch",
+    "build": "tailwindcss -i ./resources/css/app.css -o ./public/assets/css/app.css --minify",
+    "preview": "vite preview --host 0.0.0.0 --port 4173 --strictPort"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "concurrently": "10.1.0",
+    "tailwindcss": "4.3.5",
+    "vite": "8.4.2"
+  }
+}
